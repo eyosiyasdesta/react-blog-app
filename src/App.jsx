@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
+import PostDetail from "./pages/PostDetail";
 
 function App() {
   const [posts, setPosts] = useState([]);
@@ -33,6 +34,12 @@ function App() {
           <Route
             path="/"
             element={<Home posts={posts} loading={loading} error={error} />}
+          />
+          <Route
+            path="/posts/:id"
+            element={
+              <PostDetail posts={posts} loading={loading} error={error} />
+            }
           />
         </Routes>
       </main>

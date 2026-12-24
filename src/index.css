@@ -97,3 +97,17 @@ h1 {
   font-weight: 700;
   text-decoration: none;
 }
+.post-detail {
+  background: #fff;
+  border: 1px solid #dfe6dc;
+  border-radius: 16px;
+  padding: 28px;
+}
+.post-detail h1 {
+  margin: 16px 0 12px;
+  text-transform: capitalize;
+}
+.post-detail p {
+  line-height: 1.7;
+  color: #3d4d42;
+}

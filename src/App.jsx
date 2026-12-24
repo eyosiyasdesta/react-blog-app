@@ -1,13 +1,39 @@
+import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/NavBar.jsx";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
 
 function App() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadPosts() {
+      try {
+        const res = await fetch(
+          "https://jsonplaceholder.typicode.com/posts?_limit=20",
+        );
+        if (!res.ok) throw new Error("Failed to load posts");
+        setPosts(await res.json());
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadPosts();
+  }, []);
+
   return (
     <>
       <Navbar />
       <main className="page">
         <Routes>
-          <Route path="/" element={<h1>Home</h1>} />
+          <Route
+            path="/"
+            element={<Home posts={posts} loading={loading} error={error} />}
+          />
         </Routes>
       </main>
     </>

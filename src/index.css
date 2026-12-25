@@ -111,3 +111,56 @@ h1 {
   line-height: 1.7;
   color: #3d4d42;
 }
+.post-form {
+  background: #fff;
+  border: 1px solid #dfe6dc;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.field input,
+.field textarea {
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid #c9d4cb;
+  border-radius: 10px;
+  outline: none;
+  background: #fdfcf8;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: #2f5443;
+  box-shadow: 0 0 0 3px rgba(47, 84, 67, 0.15);
+}
+.field-error {
+  color: #c0392b;
+  font-size: 0.82rem;
+}
+.post-form button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #2f5443;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.post-form button:hover {
+  background: #3d6b56;
+}
+.author {
+  color: #7a8a7f;
+}

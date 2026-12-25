@@ -12,6 +12,7 @@ function Home({ posts, loading, error }) {
         {posts.map((post) => (
           <article className="post-card" key={post.id}>
             <h2>{post.title}</h2>
+            {post.author && <small className="author">by {post.author}</small>}
             <p>{post.body.slice(0, 90)}...</p>
             <Link to={`/posts/${post.id}`}>Read more →</Link>
           </article>

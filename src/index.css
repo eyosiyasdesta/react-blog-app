@@ -337,3 +337,55 @@ h2 a:hover {
     min-height: 140px;
   }
 }
+.reading {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 22px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--green);
+}
+.reading h1 {
+  font: 500 clamp(2rem, 6vw, 3rem) var(--serif);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--green);
+  margin: 10px 0 18px;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.byline small {
+  display: block;
+  font: 500 0.68rem var(--mono);
+  color: var(--muted);
+}
+.reading p {
+  margin-bottom: 18px;
+  line-height: 1.75;
+  font-size: 1.05rem;
+}
+.reading .eyebrow {
+  font-size: 0.68rem;
+  margin-bottom: 0;
+}
+.pull {
+  margin: 26px 0;
+  padding: 18px 22px;
+  background: var(--green-soft);
+  border-radius: 12px;
+  font: italic 500 1.3rem var(--serif);
+  color: var(--green);
+}

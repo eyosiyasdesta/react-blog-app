@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 function Navbar() {
   const linkClass = ({ isActive }) =>
@@ -6,7 +6,11 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      <span className="brand">✍️ DevBlog</span>
+      <Link to="/" className="brand">
+        <span className="logo">&lt;/&gt;</span>
+        <span className="brand-name">DevBlog</span>
+        <span className="brand-sub">/ BOOTCAMP JOURNAL</span>
+      </Link>
       <div className="nav-links">
         <NavLink to="/" end className={linkClass}>
           Posts

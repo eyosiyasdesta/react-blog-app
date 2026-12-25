@@ -466,3 +466,15 @@ h2 a:hover {
 .panel .btn {
   align-self: flex-end;
 }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.big {
+  font: 500 6rem var(--serif);
+  color: var(--green);
+  line-height: 1;
+}

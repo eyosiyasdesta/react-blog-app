@@ -389,3 +389,80 @@ h2 a:hover {
   font: italic 500 1.3rem var(--serif);
   color: var(--green);
 }
+.hero.small {
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+.hero.small h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin-top: 8px;
+}
+.hero.small .tagline {
+  max-width: none;
+  margin-top: 8px;
+}
+.panel {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.panel-head h2 {
+  font: 500 1.4rem var(--serif);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.field input,
+.field textarea {
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid #cfd6cd;
+  border-radius: 10px;
+  background: var(--bg);
+  resize: vertical;
+}
+.field.invalid input,
+.field.invalid textarea {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+.field.valid input,
+.field.valid textarea {
+  border-color: var(--ok);
+}
+.hint {
+  font-size: 0.78rem;
+}
+.hint.error {
+  color: var(--error);
+}
+.hint.ok {
+  color: var(--ok);
+}
+.counter {
+  align-self: flex-end;
+  font: 500 0.7rem var(--mono);
+  color: var(--muted);
+}
+.panel .btn {
+  align-self: flex-end;
+}

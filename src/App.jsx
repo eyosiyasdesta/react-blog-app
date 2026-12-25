@@ -16,12 +16,10 @@ function App() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(
-        "https://jsonplaceholder.typicode.com/posts?_limit=20",
-      );
+      const res = await fetch("https://dummyjson.com/posts?limit=20");
       if (!res.ok) throw new Error("Failed to load posts");
       const data = await res.json();
-      setPosts((prev) => [...prev.filter((p) => !p.userId), ...data]);
+      setPosts((prev) => [...prev.filter((p) => !p.userId), ...data.posts]);
     } catch (err) {
       setError(err.message);
     } finally {

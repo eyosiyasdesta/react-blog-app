@@ -13,7 +13,10 @@ const NAMES = [
 const TAGS = ["React", "Field notes", "JavaScript", "CSS"];
 
 export const authorOf = (p) => p.author || NAMES[p.id % NAMES.length];
-export const tagOf = (p) => TAGS[p.id % TAGS.length];
+export const tagOf = (p) =>
+  p.tags && p.tags[0]
+    ? p.tags[0].charAt(0).toUpperCase() + p.tags[0].slice(1)
+    : TAGS[p.id % TAGS.length];
 export const initials = (n) =>
   n
     .split(" ")

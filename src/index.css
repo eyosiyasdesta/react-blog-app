@@ -117,3 +117,223 @@ textarea:focus-visible {
     padding: 12px 16px;
   }
 }
+.eyebrow {
+  font: 500 0.68rem var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.hero {
+  margin-bottom: 32px;
+}
+.hero h1 {
+  font: 500 clamp(2.6rem, 8vw, 5rem) var(--serif);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--green);
+}
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.tagline {
+  max-width: 260px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 44px;
+}
+.featured-text {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.featured h2 {
+  font: 500 1.9rem var(--serif);
+  line-height: 1.15;
+}
+.featured p {
+  color: var(--muted);
+}
+.featured .eyebrow {
+  color: var(--accent);
+}
+.featured-art {
+  background: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  min-height: 200px;
+}
+h2 a {
+  text-decoration: none;
+}
+h2 a:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head h2 {
+  font: 500 1.6rem var(--serif);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(47, 84, 67, 0.12);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+}
+.tag {
+  font: 500 0.65rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--green-soft);
+  color: var(--green);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.num {
+  font: 500 0.7rem var(--mono);
+  color: var(--muted);
+}
+.card h2 {
+  font: 500 1.25rem var(--serif);
+  line-height: 1.2;
+}
+.excerpt {
+  color: var(--muted);
+  font-size: 0.9rem;
+  flex: 1;
+}
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.68rem var(--mono);
+  color: var(--muted);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font: 600 0.6rem var(--mono);
+  flex-shrink: 0;
+}
+.more {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.more:hover {
+  text-decoration: underline;
+}
+
+.state {
+  text-align: center;
+  padding: 50px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.05rem;
+}
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font: 600 0.9rem var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #3d6b56;
+}
+
+.skeleton {
+  min-height: 170px;
+}
+.skeleton span {
+  display: block;
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eee9dc 25%, #f7f4ea 50%, #eee9dc 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+}
+.skeleton span:first-child {
+  width: 40%;
+}
+.skeleton span:last-child {
+  width: 70%;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .featured {
+    grid-template-columns: 1fr;
+  }
+  .featured-art {
+    order: -1;
+    min-height: 140px;
+  }
+}

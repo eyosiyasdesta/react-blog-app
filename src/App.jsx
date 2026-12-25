@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -12,22 +12,26 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    async function loadPosts() {
-      try {
-        const res = await fetch(
-          "https://jsonplaceholder.typicode.com/posts?_limit=20",
-        );
-        if (!res.ok) throw new Error("Failed to load posts");
-        setPosts(await res.json());
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
+  const loadPosts = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(
+        "https://jsonplaceholder.typicode.com/posts?_limit=20",
+      );
+      if (!res.ok) throw new Error("Failed to load posts");
+      const data = await res.json();
+      setPosts((prev) => [...prev.filter((p) => !p.userId), ...data]);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
-    loadPosts();
   }, []);
+
+  useEffect(() => {
+    loadPosts();
+  }, [loadPosts]);
 
   const addPost = (post) => setPosts((prev) => [post, ...prev]);
 
@@ -38,7 +42,14 @@ function App() {
         <Routes>
           <Route
             path="/"
-            element={<Home posts={posts} loading={loading} error={error} />}
+            element={
+              <Home
+                posts={posts}
+                loading={loading}
+                error={error}
+                onRetry={loadPosts}
+              />
+            }
           />
           <Route
             path="/posts/:id"
@@ -51,6 +62,10 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <footer className="footer">
+        <span>DevBlog / The bootcamp journal</span>
+        <span>Notes from the learning curve.</span>
+      </footer>
     </>
   );
 }

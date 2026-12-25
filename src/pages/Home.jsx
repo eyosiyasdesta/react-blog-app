@@ -22,11 +22,12 @@ function Home({ posts, loading, error, onRetry }) {
   return (
     <>
       <header className="hero">
-        <p className="eyebrow">THE BOOTCAMP JOURNAL · VOL. 01</p>
+        <p className="eyebrow">CSEC DEV BOOTCAMP · COHORT 2026</p>
         <div className="hero-row">
           <h1>The learning curve.</h1>
           <p className="tagline">
-            Field notes on learning to code, written by the people doing it.
+            Field notes from the CSEC Dev Bootcamp, written by the people
+            learning it.{" "}
           </p>
         </div>
       </header>

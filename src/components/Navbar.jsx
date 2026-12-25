@@ -9,7 +9,7 @@ function Navbar() {
       <Link to="/" className="brand">
         <span className="logo">&lt;/&gt;</span>
         <span className="brand-name">DevBlog</span>
-        <span className="brand-sub">/ BOOTCAMP JOURNAL</span>
+        <span className="brand-sub">/ CSEC DEV BOOTCAMP</span>
       </Link>
       <div className="nav-links">
         <NavLink to="/" end className={linkClass}>

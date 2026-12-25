@@ -63,8 +63,8 @@ function App() {
         </Routes>
       </main>
       <footer className="footer">
-        <span>DevBlog / The bootcamp journal</span>
-        <span>Notes from the learning curve.</span>
+        <span>DevBlog / CSEC Dev Bootcamp</span>
+        <span>Notes from the CSEC learning curve.</span>
       </footer>
     </>
   );

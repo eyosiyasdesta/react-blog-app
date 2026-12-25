@@ -58,7 +58,7 @@ function NewPost({ onAdd }) {
         <p className="eyebrow">THE WRITING DESK / NEW ENTRY</p>
         <h1>Write a post</h1>
         <p className="tagline">
-          Share what you're learning with the bootcamp community.
+          Share what you're learning with the CSEC Dev Bootcamp community.{" "}
         </p>
       </header>
 

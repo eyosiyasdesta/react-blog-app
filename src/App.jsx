@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import PostDetail from "./pages/PostDetail";
@@ -32,33 +32,39 @@ function App() {
   }, [loadPosts]);
 
   const addPost = (post) => setPosts((prev) => [post, ...prev]);
+  const location = useLocation();
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname]);
   return (
     <>
       <Navbar />
       <main className="page">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Home
-                posts={posts}
-                loading={loading}
-                error={error}
-                onRetry={loadPosts}
-              />
-            }
-          />
-          <Route
-            path="/posts/:id"
-            element={
-              <PostDetail posts={posts} loading={loading} error={error} />
-            }
-          />
-          <Route path="/new" element={<NewPost onAdd={addPost} />} />
-          <Route path="/about" element={<About />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <div key={location.pathname} className="page-transition">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Home
+                  posts={posts}
+                  loading={loading}
+                  error={error}
+                  onRetry={loadPosts}
+                />
+              }
+            />
+            <Route
+              path="/posts/:id"
+              element={
+                <PostDetail posts={posts} loading={loading} error={error} />
+              }
+            />
+            <Route path="/new" element={<NewPost onAdd={addPost} />} />
+            <Route path="/about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
       </main>
       <footer className="footer">
         <span>DevBlog / CSEC Dev Bootcamp</span>

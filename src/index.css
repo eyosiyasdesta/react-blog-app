@@ -478,3 +478,106 @@ h2 a:hover {
   color: var(--green);
   line-height: 1;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+.page-transition {
+  animation: slideIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.grid .card {
+  animation: pop 0.65s ease-out backwards;
+  animation-delay: calc(min(var(--i, 0), 8) * 70ms);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* smooth everywhere */
+.nav-link,
+.btn,
+.more,
+.back,
+.tag,
+.field input,
+.field textarea {
+  transition: all 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(47, 84, 67, 0.25);
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(47, 84, 67, 0.12);
+}
+.featured {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.featured:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(47, 84, 67, 0.14);
+}
+.featured-art span,
+.featured-art {
+  transition: transform 0.4s;
+}
+.featured:hover .featured-art {
+  transform: scale(1.03);
+}
+
+/* floating leaf */
+.featured-art {
+  animation: floaty 4s ease-in-out infinite;
+}
+@keyframes floaty {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* touch devices: tap feedback instead of hover */
+.card:active,
+.featured:active,
+.btn:active,
+.nav-link:active {
+  transform: scale(0.97);
+}
+@media (hover: none) {
+  .card:hover,
+  .featured:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

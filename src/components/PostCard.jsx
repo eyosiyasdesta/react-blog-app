@@ -4,7 +4,7 @@ import { authorOf, tagOf, initials, readTime, pretty } from "../utils";
 function PostCard({ post, index }) {
   const author = authorOf(post);
   return (
-    <article className="card">
+    <article className="card" style={{ "--i": index }}>
       <div className="card-top">
         <span className="tag">{tagOf(post)}</span>
         <span className="num">{String(index + 2).padStart(2, "0")}</span>

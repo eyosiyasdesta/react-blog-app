@@ -1,16 +1,37 @@
-# React + Vite
+# DevBlog | CSEC Dev Bootcamp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multi-page React blog built for the CSEC Dev Bootcamp (Session 4: Hooks, Routing and Forms).
 
-Currently, two official plugins are available:
+**Live demo:** https://react-blog-app-65kr.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+- `/` Post list (featured post + grid)
+- `/posts/:id` Post detail (works when opened directly)
+- `/new` New post form
+- `/about` About
+- `*` 404 page
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requirements covered
 
-## Expanding the ESLint configuration
+- Shared navbar with a highlighted active link (`NavLink`)
+- Detail page reads its id with `useParams`
+- Posts load with `useEffect` from an API, with loading, error (with retry), and empty states
+- Controlled form with labels and per-field validation; a valid submit adds the post and navigates home with no page reload
+- Responsive layout for mobile
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Notes
+
+- New posts are stored in React state, so they reset on refresh (the public API can't save them)
+- Author names and tags shown on API posts are generated for display
+
+## Tech
+
+React (Vite), React Router, plain CSS
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```

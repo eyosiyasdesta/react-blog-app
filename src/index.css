@@ -164,3 +164,8 @@ h1 {
 .author {
   color: #7a8a7f;
 }
+.back-link {
+  color: #2f5443;
+  font-weight: 700;
+  text-decoration: none;
+}
